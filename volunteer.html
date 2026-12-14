@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer | Crisis Connect</title>
+  <meta name="description" content="Register your skills, get matched with nearby relief tasks, and pledge supplies.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/sos.css">
+  <link rel="stylesheet" href="css/pages/volunteer.css">
+</head>
+
+<body data-page="volunteer">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero vol-hero">
+      <div class="container vol-hero__grid">
+        <div>
+          <h1>Volunteer</h1>
+          <p class="lead">A clear way for the public to help. Tell us your skills and when you are free, and we will match you with relief tasks near you.</p>
+          <ol class="vol-steps" role="list">
+            <li><span>1</span>Register</li>
+            <li><span>2</span>Match</li>
+            <li><span>3</span>Help</li>
+          </ol>
+        </div>
+        <img class="vol-hero__img" src="assets/images/rescue-team.jpg" width="1000" height="840"
+             alt="Rescue volunteers in helmets and vests, seen from behind">
+      </div>
+    </section>
+
+    <!-- Step 1: register (shown when there is no profile) -->
+    <section class="section section--tight" id="register-section" hidden aria-labelledby="reg-title">
+      <div class="container vol-narrow">
+        <h2 id="reg-title" class="vol-title">Register as a volunteer</h2>
+        <form class="panel panel--cut" id="register-form" novalidate>
+          <div class="field-row">
+            <div class="field" id="name-field">
+              <label for="v-name">Your name</label>
+              <input class="input" id="v-name" type="text" autocomplete="name" maxlength="60">
+              <p class="error-msg"><i data-icon="octagon-alert"></i>Enter your name.</p>
+            </div>
+            <div class="field" id="area-field">
+              <label for="v-area">Area you live in</label>
+              <select class="select" id="v-area"><option value="">Choose an area</option></select>
+              <p class="error-msg"><i data-icon="octagon-alert"></i>Choose your area so we can find tasks near you.</p>
+            </div>
+          </div>
+
+          <div class="field" id="skills-field">
+            <fieldset>
+              <legend>What can you do? <span class="optional">(choose all that apply)</span></legend>
+              <div class="pill-group" id="skill-choices"></div>
+            </fieldset>
+            <p class="error-msg"><i data-icon="octagon-alert"></i>Choose at least one skill. "General help" is fine.</p>
+          </div>
+
+          <div class="field" id="when-field">
+            <fieldset>
+              <legend>When are you free?</legend>
+              <div class="pill-group">
+                <label class="pill"><input type="checkbox" name="when" value="Weekdays"><span>Weekdays</span></label>
+                <label class="pill"><input type="checkbox" name="when" value="Weekends"><span>Weekends</span></label>
+                <label class="pill"><input type="checkbox" name="when" value="Evenings"><span>Evenings</span></label>
+                <label class="pill"><input type="checkbox" name="when" value="Nights"><span>Night shifts</span></label>
+              </div>
+            </fieldset>
+            <p class="error-msg"><i data-icon="octagon-alert"></i>Choose when you are free.</p>
+          </div>
+
+          <button class="btn btn--primary" type="submit"><i data-icon="hand-heart"></i>Register and find tasks</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Steps 2 + 3: matched tasks (shown when a profile exists) -->
+    <section class="section section--tight" id="match-section" hidden aria-labelledby="match-title">
+      <div class="container">
+        <div class="profile-card" id="profile-card"></div>
+
+        <div class="vol-cols">
+          <div>
+            <h2 id="match-title" class="vol-title">Tasks matched for you</h2>
+            <ul class="task-list" id="task-list" role="list" aria-live="polite"></ul>
+          </div>
+          <aside aria-labelledby="mine-title">
+            <h2 id="mine-title" class="vol-title">My tasks</h2>
+            <ul class="my-tasks" id="my-tasks" role="list" aria-live="polite"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donors & NGOs -->
+    <section class="section on-dark torn-top" id="needs" aria-labelledby="needs-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="needs-title">Pledge supplies</h2>
+          <p class="lead">For donors and NGOs: current needs from shelters, so aid matches real demand.</p>
+        </div>
+        <div class="needs-grid" id="needs-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data/seed-data.js" defer></script>
+  <script src="js/data/safety-guides.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/incidents.js" defer></script>
+  <script src="js/api/location.js" defer></script>
+  <script src="js/components/icons.js" defer></script>
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/sos.js" defer></script>
+  <script src="js/components/layout.js" defer></script>
+  <script src="js/pages/volunteer.js" defer></script>
+</body>
+</html>

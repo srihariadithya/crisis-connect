@@ -1,0 +1,112 @@
+/* =========================================================
+   sos.css: floating one-tap SOS button, dialog and toasts
+   ========================================================= */
+
+/* Floating red SOS button, bottom-right of every page */
+.sos-fab {
+  position: fixed;
+  right: clamp(14px, 3vw, 28px);
+  bottom: clamp(14px, 3vw, 28px);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 60px;
+  padding: 0 var(--space-5) 0 var(--space-4);
+  background: var(--sos);
+  color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-cut);
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: 0.04em;
+  transition: background var(--fast), transform var(--fast) var(--ease);
+}
+
+.sos-fab .icon { width: 26px; height: 26px; }
+
+@media (max-width: 600px) {
+  .sos-fab { height: 52px; font-size: 1.6rem; padding: 0 var(--space-4) 0 var(--space-3); }
+  .site-footer { padding-bottom: 72px; }   /* keep footer links clear of the SOS button */
+}
+.sos-fab:hover { background: var(--sos-deep); }
+.sos-fab:active { transform: translate(2px, 2px); box-shadow: none; }
+
+/* ---------- Dialog (uses the native <dialog> element) ---------- */
+.dialog {
+  margin: auto;
+  width: min(100% - 2rem, 460px);
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.dialog::backdrop { background: rgba(24, 24, 26, 0.6); }
+
+.dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--sos);
+  color: var(--white);
+}
+
+.dialog__head h2 { font-size: 2.4rem; }
+
+.dialog__body { padding: var(--space-5); display: grid; gap: var(--space-4); }
+
+.dialog__actions { display: grid; gap: var(--space-3); }
+
+/* SOS hold-to-confirm ring */
+.sos-status {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  font-weight: 600;
+}
+.sos-status .icon { width: 22px; height: 22px; flex-shrink: 0; }
+
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Toast messages ---------- */
+.toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 80;
+  display: grid;
+  gap: var(--space-2);
+  width: min(100% - 2rem, 420px);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--ink);
+  color: var(--white);
+  border-radius: var(--radius);
+  border-left: 6px solid var(--lime);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  animation: toast-in var(--slow) var(--ease);
+  pointer-events: auto;
+}
+.toast .icon { width: 20px; height: 20px; color: var(--lime); flex-shrink: 0; }
+.toast--error { border-left-color: var(--sos); }
+.toast--error .icon { color: #FF8A80; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}

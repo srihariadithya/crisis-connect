@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts &amp; safety | Crisis Connect</title>
+  <meta name="description" content="Area alerts, live weather warnings, recent earthquakes, safety guides and emergency helplines.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/sos.css">
+  <link rel="stylesheet" href="css/pages/alerts.css">
+</head>
+
+<body data-page="alerts">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__row">
+        <div>
+          <h1>Alerts &amp; safety</h1>
+          <p class="lead">Warnings for your area, live weather and earthquake data, and what to do before, during and after each disaster.</p>
+        </div>
+        <p class="notice"><i data-icon="wifi-off"></i><span>Safety guides and helplines on this page work even without internet.</span></p>
+      </div>
+    </section>
+
+    <!-- Authority broadcasts -->
+    <section class="section section--tight" aria-labelledby="broadcast-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="broadcast-title">Alerts from authorities</h2>
+          <p class="lead">Sent from the command dashboard for a specific area. Newest first.</p>
+        </div>
+        <ul class="broadcasts" id="broadcasts" role="list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <!-- Live data -->
+    <section class="section on-dark torn-top" aria-labelledby="live-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="live-title">Early warnings</h2>
+          <p class="lead">Live weather and seismic data, so communities can prepare sooner.</p>
+        </div>
+
+        <div class="live-grid">
+          <article class="panel" aria-labelledby="wx-title">
+            <div class="panel__title">
+              <h3 id="wx-title">Weather</h3>
+              <button class="btn btn--ghost btn--sm" type="button" id="wx-locate"><i data-icon="locate-fixed"></i>Use my location</button>
+            </div>
+            <div id="weather" aria-live="polite"><div class="skeleton"></div><br><div class="skeleton"></div></div>
+          </article>
+
+          <article class="panel" aria-labelledby="eq-title">
+            <div class="panel__title">
+              <h3 id="eq-title">Earthquakes near India</h3>
+              <button class="btn btn--ghost btn--sm" type="button" id="eq-refresh"><i data-icon="refresh-cw"></i>Refresh</button>
+            </div>
+            <div id="quakes" aria-live="polite"><div class="skeleton"></div><br><div class="skeleton"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety guides -->
+    <section class="section guides" aria-labelledby="guides-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2 id="guides-title">Safety guides</h2>
+          <div class="guides__head-actions">
+            <p class="lead">Choose a disaster to see what to do.</p>
+            <button class="btn btn--secondary btn--sm" type="button" id="print-guide"><i data-icon="printer"></i>Print this guide</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Disaster type" id="guide-tabs"></div>
+        <div class="guide" id="guide" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- Helplines -->
+    <section class="section section--tight on-lime torn-top" aria-labelledby="help-title">
+      <div class="container">
+        <h2 id="help-title" class="help-title">Emergency contacts</h2>
+        <div class="help-grid" id="help-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data/seed-data.js" defer></script>
+  <script src="js/data/safety-guides.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/incidents.js" defer></script>
+  <script src="js/api/location.js" defer></script>
+  <script src="js/api/weather.js" defer></script>
+  <script src="js/api/earthquakes.js" defer></script>
+  <script src="js/components/icons.js" defer></script>
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/sos.js" defer></script>
+  <script src="js/components/layout.js" defer></script>
+  <script src="js/pages/alerts.js" defer></script>
+</body>
+</html>

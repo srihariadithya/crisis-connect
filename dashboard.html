@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Command dashboard | Crisis Connect</title>
+  <meta name="description" content="Prioritise emergencies, assign teams, allocate resources and broadcast alerts.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/sos.css">
+  <link rel="stylesheet" href="css/pages/dashboard.css">
+</head>
+
+<body data-page="dashboard">
+  <div id="site-header"></div>
+
+  <main id="main" class="on-dark dash">
+    <section class="page-hero on-dark">
+      <div class="container page-hero__row">
+        <div>
+          <h1>Command dashboard</h1>
+          <p class="lead">Urgent cases, available teams and where help is being sent. Most urgent reports are always at the top.</p>
+        </div>
+        <p class="dash__clock"><span class="live-pill">Live</span><span id="clock"></span></p>
+      </div>
+    </section>
+
+    <!-- KPI strip -->
+    <section class="container kpis" id="kpis" aria-label="Key numbers"></section>
+
+    <!-- Queue + map -->
+    <section class="container dash__grid">
+      <div class="panel queue" aria-labelledby="queue-title">
+        <div class="panel__title">
+          <h2 id="queue-title">Incident queue</h2>
+          <label class="visually-hidden" for="type-filter">Filter by disaster type</label>
+          <select class="select select--sm" id="type-filter">
+            <option value="all">All types</option>
+          </select>
+        </div>
+        <div class="tabs" role="group" aria-label="Show incidents">
+          <button class="tab" type="button" aria-pressed="true" data-view="active" id="tab-active">Active</button>
+          <button class="tab" type="button" aria-pressed="false" data-view="resolved" id="tab-resolved">Resolved</button>
+        </div>
+        <p class="hint queue__hint">Ranked by priority: severity, waiting time and people affected.</p>
+        <ol class="queue__list" id="queue" role="list" aria-live="polite"></ol>
+      </div>
+
+      <div class="dash__side">
+        <div class="map map--dash" id="dash-map" aria-label="Map of incidents"></div>
+        <ul class="legend" role="list">
+          <li><span class="pin pin--critical"></span>Critical</li>
+          <li><span class="pin pin--high"></span>High</li>
+          <li><span class="pin pin--moderate"></span>Moderate</li>
+          <li><span class="pin pin--low"></span>Low</li>
+          <li><span class="pin pin--shelter"></span>Shelter</li>
+          <li><span class="pin pin--centre"></span>Help centre</li>
+        </ul>
+
+        <div class="panel" aria-labelledby="teams-title">
+          <div class="panel__title"><h2 id="teams-title">Response teams</h2></div>
+          <ul class="team-list" id="teams" role="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section class="container dash__row" id="resources" aria-labelledby="res-title">
+      <div class="panel">
+        <div class="panel__title"><h2 id="res-title">Resources</h2><span class="hint">Send supplies to an active incident</span></div>
+        <div class="resources" id="resource-list"></div>
+      </div>
+    </section>
+
+    <!-- Broadcast + shelters + report -->
+    <section class="container dash__three">
+      <form class="panel" id="broadcast-form" novalidate aria-labelledby="bc-title">
+        <div class="panel__title"><h2 id="bc-title">Broadcast an alert</h2></div>
+        <div class="field" id="bc-area-field">
+          <label for="bc-area">Area</label>
+          <input class="input" id="bc-area" type="text" placeholder="e.g. Perur & Sundakkamuthur">
+          <p class="error-msg"><i data-icon="octagon-alert"></i>Enter the area this alert is for.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bc-type">Disaster type</label>
+            <select class="select" id="bc-type"></select>
+          </div>
+          <div class="field">
+            <label for="bc-lang">Language</label>
+            <select class="select" id="bc-lang">
+              <option>English</option><option>Tamil</option><option>Hindi</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bc-severity">Severity</label>
+          <select class="select" id="bc-severity">
+            <option value="moderate">Moderate</option>
+            <option value="high" selected>High</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+        <div class="field" id="bc-msg-field">
+          <label for="bc-msg">Message</label>
+          <textarea class="textarea" id="bc-msg" maxlength="240" placeholder="Short, clear instruction: what is happening and what people should do."></textarea>
+          <p class="hint"><span id="bc-count">0</span>/240 characters</p>
+          <p class="error-msg"><i data-icon="octagon-alert"></i>Write a message of at least 15 characters.</p>
+        </div>
+        <button class="btn btn--lime btn--block" type="submit"><i data-icon="megaphone"></i>Broadcast alert</button>
+      </form>
+
+      <div class="panel" aria-labelledby="sh-title">
+        <div class="panel__title"><h2 id="sh-title">Shelter capacity</h2></div>
+        <p class="hint">Shelter managers update how many people are inside.</p>
+        <ul class="shelter-admin" id="shelter-admin" role="list"></ul>
+      </div>
+
+      <div class="panel" aria-labelledby="rep-title">
+        <div class="panel__title"><h2 id="rep-title">Response report</h2></div>
+        <div id="report-stats"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="js/data/seed-data.js" defer></script>
+  <script src="js/data/safety-guides.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/incidents.js" defer></script>
+  <script src="js/api/location.js" defer></script>
+  <script src="js/components/icons.js" defer></script>
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/sos.js" defer></script>
+  <script src="js/components/map.js" defer></script>
+  <script src="js/components/layout.js" defer></script>
+  <script src="js/pages/dashboard.js" defer></script>
+</body>
+</html>

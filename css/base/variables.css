@@ -1,0 +1,100 @@
+/* =========================================================
+   variables.css: DESIGN TOKENS
+   Every colour, font, size and spacing value lives here once.
+   Other CSS files use them with var(--name), so changing the
+   brand means editing only this file.
+   Colours are taken from our Crisis Connect PPT.
+   ========================================================= */
+
+/* ---------- Fonts (stored locally in assets/fonts so the site works offline) ---------- */
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("../../assets/fonts/bebas-neue.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../../assets/fonts/archivo-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;      /* variable font: any weight from 100 to 900 */
+  font-stretch: 62% 125%;    /* variable font: narrow to wide */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Brand colours (from the PPT) ---------- */
+  --paper:        #EEE7DA;   /* cream paper background   */
+  --paper-deep:   #E2D9C7;   /* slightly darker paper     */
+  --paper-light:  #F8F4EC;   /* cards on paper            */
+  --blue:         #0B32CF;   /* "signal blue" headings    */
+  --blue-deep:    #0824A0;   /* hover / pressed blue      */
+  --blue-soft:    #DCE2FA;   /* light blue tint           */
+  --lime:         #D4DC2E;   /* hi-vis lime highlight     */
+  --lime-deep:    #B9C21A;
+  --ink:          #18181A;   /* dark slides / text        */
+  --ink-2:        #232326;   /* dark panels               */
+  --ink-3:        #2F2F33;   /* dark borders              */
+  --white:        #FFFFFF;
+
+  /* ---------- Text colours ---------- */
+  --text:         var(--ink);
+  --text-muted:   #57534C;   /* passes 4.5:1 contrast on paper */
+  --text-on-dark: #F2EEE6;
+  --muted-on-dark:#A9A49A;
+
+  /* ---------- Status colours (used ONLY for meaning, never decoration) ---------- */
+  --sos:          #D62A1E;   /* SOS button + critical severity */
+  --sos-deep:     #A91D14;
+  --high:         #E07A0B;   /* high severity   */
+  --moderate:     var(--blue);
+  --low:          #77736B;
+  --ok:           #1F8A4C;   /* resolved / safe */
+
+  /* ---------- Typography ---------- */
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-body:    "Archivo", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-code:    ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Type scale (ratio ≈ 1.25). clamp(min, preferred, max) makes text
+     grow smoothly with the screen width, with no media queries needed. */
+  --fs-xs:   0.8125rem;                          /* 13px */
+  --fs-sm:   0.9375rem;                          /* 15px */
+  --fs-base: 1.0625rem;                          /* 17px */
+  --fs-md:   1.25rem;                            /* 20px */
+  --fs-lg:   clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --fs-xl:   clamp(2.4rem, 1.6rem + 3.2vw, 4rem);
+  --fs-hero: clamp(4.5rem, 2rem + 11vw, 11.5rem);
+
+  /* ---------- Spacing (8px grid) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+
+  /* ---------- Shapes ---------- */
+  --radius-sm: 4px;     /* inputs, tags     */
+  --radius:    8px;     /* cards            */
+  --radius-lg: 14px;    /* big panels       */
+  --border:    1.5px solid var(--ink);
+  --border-soft: 1px solid rgba(24, 24, 26, 0.14);
+
+  /* Hard "paper cut-out" shadow instead of a soft blurry one */
+  --shadow-cut: 4px 4px 0 var(--ink);
+
+  /* ---------- Layout ---------- */
+  --container: 1240px;
+  --header-h:  68px;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 420ms;
+}

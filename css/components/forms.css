@@ -1,0 +1,194 @@
+/* =========================================================
+   forms.css: inputs, choice cards, checkboxes, errors
+   ========================================================= */
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.field > label,
+.field legend {
+  font-weight: 700;
+  font-stretch: 87.5%;
+}
+
+.field .hint {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  margin-top: -4px;
+}
+
+.optional { font-weight: 400; color: var(--text-muted); }
+
+fieldset { border: none; }
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-base);
+  transition: box-shadow var(--fast);
+}
+
+.textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--lime), 0 0 0 4.5px var(--ink);
+}
+
+.on-dark .input,
+.on-dark .select,
+.on-dark .textarea {
+  background: var(--ink);
+  border-color: var(--ink-3);
+  color: var(--white);
+}
+
+/* Red border + message when validation fails */
+.field.has-error .input,
+.field.has-error .textarea,
+.field.has-error .select,
+.field.has-error .choice-grid { outline: 2px solid var(--sos); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+.error-msg {
+  display: none;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--sos-deep);
+  font-weight: 650;
+  font-size: var(--fs-sm);
+}
+.error-msg .icon { width: 18px; height: 18px; }
+.field.has-error .error-msg { display: flex; }
+
+/* Input + button side by side (e.g. location + "Use my GPS") */
+.input-row {
+  display: flex;
+  gap: var(--space-2);
+}
+.input-row .input { flex: 1; min-width: 0; }
+
+@media (max-width: 560px) {
+  .input-row { flex-direction: column; }
+}
+
+/* ---------- Big choice cards (radio buttons styled as tiles) ----------
+   The real <input type="radio"> stays in the HTML for accessibility;
+   it is just visually hidden and the <label> is styled instead. */
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+}
+
+.choice,
+.pill,
+.segmented label { position: relative; }   /* keeps the hidden input inside its label */
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice__card {
+  display: grid;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--paper-light);
+  border: var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast);
+}
+
+.choice__card .icon { width: 30px; height: 30px; color: var(--blue); }
+.choice__title { font-family: var(--font-display); font-size: 1.8rem; line-height: 1; }
+.choice__desc { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.35; }
+
+.choice__card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-cut); }
+
+.choice input:focus-visible + .choice__card { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.choice input:checked + .choice__card {
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: var(--shadow-cut);
+}
+.choice input:checked + .choice__card .icon { color: var(--lime); }
+.choice input:checked + .choice__card .choice__desc { color: #D5DCFA; }
+
+/* Small pill checkboxes (needs, skills) */
+.pill-group { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.pill input { position: absolute; opacity: 0; pointer-events: none; }
+
+.pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--paper-light);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--fast);
+}
+
+.pill span .icon { width: 16px; height: 16px; }
+.pill span:hover { background: var(--white); }
+.pill input:checked + span { background: var(--lime); }
+.pill input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* Severity segmented control */
+.segmented { display: grid; grid-template-columns: repeat(4, 1fr); border: var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.segmented label { position: relative; }
+.segmented input { position: absolute; opacity: 0; }
+.segmented span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-2);
+  font-weight: 650;
+  font-size: var(--fs-sm);
+  background: var(--white);
+  border-right: 1px solid var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+.segmented label:last-child span { border-right: none; }
+.segmented input:checked + span { background: var(--ink); color: var(--white); }
+.segmented input[value="critical"]:checked + span { background: var(--sos); }
+.segmented input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: -4px; }
+
+@media (max-width: 480px) {
+  .segmented { grid-template-columns: repeat(2, 1fr); }
+  .segmented label:nth-child(2) span { border-right: none; }
+  .segmented label:nth-child(-n + 2) span { border-bottom: 1px solid var(--ink); }
+}
+
+/* Photo upload preview */
+.photo-drop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-light);
+}
+.photo-drop img { width: 96px; height: 72px; object-fit: cover; border-radius: var(--radius-sm); border: var(--border); }

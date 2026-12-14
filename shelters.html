@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelters | Crisis Connect</title>
+  <meta name="description" content="Find relief shelters near you with live capacity and the supplies they need.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/sos.css">
+  <link rel="stylesheet" href="css/pages/shelters.css">
+</head>
+
+<body data-page="shelters">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__row">
+        <div>
+          <h1>Shelters</h1>
+          <p class="lead">Find a relief shelter with space. Shelter managers update capacity and the supplies they need.</p>
+        </div>
+        <div class="near-me">
+          <button class="btn btn--primary" type="button" id="near-btn"><i data-icon="locate-fixed"></i>Sort by distance from me</button>
+          <p class="hint" id="near-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="shelter-bar">
+          <div class="pill-group" role="group" aria-label="Filter shelters">
+            <label class="pill"><input type="radio" name="filter" value="all" checked><span>All shelters</span></label>
+            <label class="pill"><input type="radio" name="filter" value="space"><span><i data-icon="users"></i>Has space</span></label>
+            <label class="pill"><input type="radio" name="filter" value="needs"><span><i data-icon="package"></i>Needs supplies</span></label>
+            <label class="pill"><input type="radio" name="filter" value="access"><span><i data-icon="circle-dot"></i>Wheelchair access</span></label>
+          </div>
+          <p class="shelter-summary" id="summary" aria-live="polite"></p>
+        </div>
+
+        <div class="shelters">
+          <ul class="shelter-list" id="shelter-list" role="list"></ul>
+          <div class="shelters__map">
+            <div class="map map--tall" id="shelter-map" aria-label="Map of shelters"></div>
+          </div>
+        </div>
+
+        <aside class="supply-callout">
+          <img src="assets/images/flood-town.jpg" width="1150" height="880" alt="" loading="lazy">
+          <div>
+            <h2>Shelters need supplies</h2>
+            <p>Water, blankets, baby supplies and medicine are running short in some shelters. Donors and NGOs can pledge what they can give.</p>
+            <a class="btn btn--lime" href="volunteer.html#needs"><i data-icon="heart-handshake"></i>Pledge supplies</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="js/data/seed-data.js" defer></script>
+  <script src="js/data/safety-guides.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/incidents.js" defer></script>
+  <script src="js/api/location.js" defer></script>
+  <script src="js/components/icons.js" defer></script>
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/sos.js" defer></script>
+  <script src="js/components/map.js" defer></script>
+  <script src="js/components/layout.js" defer></script>
+  <script src="js/pages/shelters.js" defer></script>
+</body>
+</html>

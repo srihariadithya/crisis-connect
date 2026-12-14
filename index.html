@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crisis Connect | Multi-disaster management &amp; emergency response</title>
+  <meta name="description" content="Report emergencies, track help, find shelters and get safety alerts during floods, earthquakes, cyclones and fires.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <!-- CSS: base → layout → components → this page -->
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/sos.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+
+<body data-page="home">
+  <!-- layout.js replaces this with the navigation bar -->
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="tape">Multi-disaster management &amp; emergency response</p>
+          <h1 class="hero__title">Crisis<br>Connect</h1>
+          <p class="lead">One place for people, rescue teams and authorities. Report an emergency, see where help is going and find somewhere safe during floods, earthquakes, cyclones, fires and other emergencies.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="report.html"><i data-icon="siren"></i>Report an emergency</a>
+            <a class="btn btn--secondary" href="shelters.html"><i data-icon="house"></i>Find a shelter</a>
+          </div>
+        </div>
+
+        <!-- Live incidents, filled in by home.js -->
+        <aside class="live-card" aria-labelledby="live-title">
+          <div class="live-card__head">
+            <h2 id="live-title">Live now</h2>
+            <span class="live-dot" id="live-updated">Updated just now</span>
+          </div>
+          <ul class="live-list" id="live-list" role="list">
+            <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+          </ul>
+          <a class="btn btn--secondary btn--block" href="dashboard.html"><i data-icon="layout-dashboard"></i>Open the command dashboard</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Collage band from our PPT title slide -->
+    <div class="hero-collage">
+      <img src="assets/images/hero-collage.jpg" width="1920" height="440"
+           alt="Collage: a rescuer clasping a survivor's hand, a fire truck driving through water and boats rescuing people in a flooded town">
+    </div>
+
+    <!-- ===== LIVE NUMBERS ===== -->
+    <section class="stats on-dark" aria-label="Current situation">
+      <div class="container stats__grid" id="stats">
+        <div class="stat"><span class="stat__num" data-stat="active">0</span><span class="stat__label">Active incidents</span></div>
+        <div class="stat"><span class="stat__num stat__num--sos" data-stat="critical">0</span><span class="stat__label">Critical right now</span></div>
+        <div class="stat"><span class="stat__num" data-stat="teams">0</span><span class="stat__label">Response teams free</span></div>
+        <div class="stat"><span class="stat__num" data-stat="beds">0</span><span class="stat__label">Shelter places free</span></div>
+      </div>
+    </section>
+
+    <!-- ===== THE PROBLEM ===== -->
+    <section class="section problem">
+      <div class="container split split--wide-left">
+        <div>
+          <h2 class="problem__title">Why Crisis Connect</h2>
+          <p class="lead">In a disaster, authorities manage several incidents at the same time. Reports, locations, warnings and available help are scattered across calls, chats and notice boards.</p>
+
+          <ul class="problem__list" role="list">
+            <li><span class="problem__who">People</span><span>need to know where to find help</span></li>
+            <li><span class="problem__who">Rescue teams</span><span>need to know where to go</span></li>
+            <li><span class="problem__who">Authorities</span><span>need to know which areas are most urgent</span></li>
+          </ul>
+
+          <p class="problem__punch">Delays in sharing information delay the response. Crisis Connect puts reports, locations, warnings and help in one place.</p>
+        </div>
+        <figure class="cutout-photo">
+          <img src="assets/images/rescue-boat.jpg" width="750" height="1080" loading="lazy"
+               alt="Rescue team in helmets and life jackets on a motor boat moving through flood water">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== CORE FEATURES ===== -->
+    <section class="section on-dark features torn-top">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <h2>Core features</h2>
+          <p class="lead">See the full situation before responders arrive. Each feature is a working page you can try.</p>
+        </div>
+
+        <div class="features__layout">
+        <div class="features__grid">
+          <a class="feature" href="report.html">
+            <i data-icon="siren"></i>
+            <h3>Emergency reporting</h3>
+            <p>Report what happened, share your location and needs, add a photo.</p>
+          </a>
+          <a class="feature" href="dashboard.html">
+            <i data-icon="layout-dashboard"></i>
+            <h3>Central dashboard</h3>
+            <p>Urgent cases, available teams and where help is being sent.</p>
+          </a>
+          <a class="feature" href="dashboard.html#resources">
+            <i data-icon="package"></i>
+            <h3>Resources</h3>
+            <p>Track and allocate ambulances, rescue boats, food, water and medicine.</p>
+          </a>
+          <a class="feature" href="report.html#track">
+            <i data-icon="route"></i>
+            <h3>Progress tracking</h3>
+            <p>Follow every report from reported to resolved, updated live.</p>
+          </a>
+          <a class="feature" href="alerts.html">
+            <i data-icon="bell"></i>
+            <h3>Alerts &amp; safety</h3>
+            <p>Area warnings, live weather and earthquake data, guides and helplines.</p>
+          </a>
+          <a class="feature" href="shelters.html">
+            <i data-icon="house"></i>
+            <h3>Shelter info</h3>
+            <p>Shelter locations, live capacity and the supplies they need.</p>
+          </a>
+        </div>
+        <figure class="features__photo">
+          <img src="assets/images/rescuer.jpg" width="590" height="840" loading="lazy"
+               alt="Rescue worker in a helmet and reflective vest marked RESCUE, seen from behind">
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVERYONE CONNECTED ===== -->
+    <section class="section roles torn-top">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everyone, connected</h2>
+          <p class="lead">One platform linking everyone in the response.</p>
+        </div>
+
+        <div class="roles__grid">
+          <article class="role">
+            <i data-icon="user"></i>
+            <h3>Citizens</h3>
+            <p>Report emergencies, send an SOS, find shelters and follow safety guidance.</p>
+            <a class="text-link" href="report.html">Report an emergency</a>
+          </article>
+          <article class="role">
+            <i data-icon="ambulance"></i>
+            <h3>Responders</h3>
+            <p>Receive assignments and update progress so everyone sees where help is.</p>
+            <a class="text-link" href="dashboard.html">See assignments</a>
+          </article>
+          <article class="role">
+            <i data-icon="shield-check"></i>
+            <h3>Authorities</h3>
+            <p>Prioritise cases, assign teams, allocate resources and broadcast alerts.</p>
+            <a class="text-link" href="dashboard.html">Open the dashboard</a>
+          </article>
+          <article class="role">
+            <i data-icon="hand-heart"></i>
+            <h3>Volunteers</h3>
+            <p>Register skills, get matched to nearby tasks and take part in relief work.</p>
+            <a class="text-link" href="volunteer.html">Become a volunteer</a>
+          </article>
+        </div>
+
+        <p class="aim">Our aim: clearer communication, a more organised response and easier public participation, so help reaches people sooner.</p>
+      </div>
+    </section>
+
+    <!-- ===== VOLUNTEER BAND ===== -->
+    <section class="section on-lime volunteer-band torn-top">
+      <div class="container split split--wide-left">
+        <div>
+          <h2>Volunteering</h2>
+          <p class="lead volunteer-band__lead">A clear way for the public to help.</p>
+          <ol class="mini-steps" role="list">
+            <li><span>1</span><div><strong>Register</strong> your skills and when you are free</div></li>
+            <li><span>2</span><div><strong>Match</strong> with suitable tasks near you</div></li>
+            <li><span>3</span><div><strong>Help</strong> pack food, sort supplies, distribute water, support shelters</div></li>
+          </ol>
+          <p class="volunteer-band__after">After the emergency, families still need shelter, food and medicine. Crisis Connect keeps these needs visible to support relief and recovery.</p>
+          <a class="btn btn--primary" href="volunteer.html"><i data-icon="hand-heart"></i>Become a volunteer</a>
+        </div>
+        <figure class="cutout-photo cutout-photo--lime">
+          <img src="assets/images/volunteers.jpg" width="590" height="1000" loading="lazy"
+               alt="Volunteers packing cans, rice, water bottles and a first aid kit into relief boxes">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- JavaScript: data → core → api → components → page (order matters) -->
+  <script src="js/data/seed-data.js" defer></script>
+  <script src="js/data/safety-guides.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/incidents.js" defer></script>
+  <script src="js/api/location.js" defer></script>
+  <script src="js/components/icons.js" defer></script>
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/sos.js" defer></script>
+  <script src="js/components/layout.js" defer></script>
+  <script src="js/pages/home.js" defer></script>
+</body>
+</html>

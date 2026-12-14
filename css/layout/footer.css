@@ -1,0 +1,82 @@
+/* =========================================================
+   footer.css: bottom of every page (built by layout.js)
+   ========================================================= */
+
+.site-footer {
+  position: relative;
+  background: var(--ink);
+  color: var(--text-on-dark);
+  margin-top: 0;
+}
+
+.site-footer .photo-strip { height: clamp(70px, 9vw, 120px); }
+
+.footer-main {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .footer-main { grid-template-columns: 1.3fr 1fr 0.7fr; }
+}
+
+.footer-brand .brand { color: var(--white); }
+.footer-brand p { color: var(--muted-on-dark); margin-top: var(--space-3); max-width: 38ch; }
+
+.footer-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin-bottom: var(--space-4);
+  color: var(--lime);
+}
+
+/* Emergency number list: each number is a tap-to-call link */
+.helplines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.helpline {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--ink-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: border-color var(--fast), background var(--fast);
+}
+
+.helpline:hover { border-color: var(--lime); background: var(--ink-2); }
+
+.helpline__num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--white);
+}
+
+.helpline__name { font-size: var(--fs-xs); color: var(--muted-on-dark); line-height: 1.3; }
+
+.footer-links { display: grid; gap: var(--space-2); }
+.footer-links a { text-decoration: none; color: var(--muted-on-dark); }
+.footer-links a:hover { color: var(--white); text-decoration: underline; }
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--ink-3);
+  font-size: var(--fs-xs);
+  color: var(--muted-on-dark);
+}
+
+.footer-bottom button {
+  text-decoration: underline;
+  color: var(--muted-on-dark);
+  font-size: var(--fs-xs);
+}
+.footer-bottom button:hover { color: var(--white); }

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an emergency | Crisis Connect</title>
+  <meta name="description" content="Report a flood, earthquake, cyclone, fire or other emergency and track help live.">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/base/variables.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/layout/grid.css">
+  <link rel="stylesheet" href="css/layout/header.css">
+  <link rel="stylesheet" href="css/layout/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/sos.css">
+  <link rel="stylesheet" href="css/pages/report.css">
+</head>
+
+<body data-page="report">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero__row">
+        <div>
+          <h1>Report an emergency</h1>
+          <p class="lead">Answer a few questions. Your report goes straight to the nearest response team, and you can follow its progress here.</p>
+        </div>
+        <p class="notice notice--error report__danger"><i data-icon="siren"></i><span>In danger right now? Call <a href="tel:112"><strong>112</strong></a> or press <strong>SOS</strong>.</span></p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container report">
+
+        <div class="report__main">
+          <!-- Progress through the 5 stages -->
+          <ol class="stepper" id="stepper" role="list" aria-label="Report progress">
+            <li data-stage="1"><span>1</span>Type</li>
+            <li data-stage="2"><span>2</span>Details</li>
+            <li data-stage="3"><span>3</span>Help sent</li>
+            <li data-stage="4"><span>4</span>Stay safe</li>
+            <li data-stage="5"><span>5</span>Track</li>
+          </ol>
+
+          <!-- ========== STAGE 1: disaster type (menu + validation) ========== -->
+          <form class="stage" id="stage-1" novalidate aria-labelledby="s1-title">
+            <h2 class="stage__title" id="s1-title">What kind of emergency?</h2>
+            <div class="field" id="type-field">
+              <fieldset>
+                <legend class="visually-hidden">Disaster type</legend>
+                <div class="choice-grid" id="type-choices"><!-- filled by report.js --></div>
+              </fieldset>
+              <p class="error-msg" id="type-error"><i data-icon="octagon-alert"></i>Invalid disaster type. Please select again.</p>
+            </div>
+            <div class="stage__actions">
+              <button class="btn btn--primary" type="submit">Continue<i data-icon="arrow-right"></i></button>
+            </div>
+          </form>
+
+          <!-- ========== STAGE 2: location + emergency details ========== -->
+          <form class="stage" id="stage-2" novalidate hidden aria-labelledby="s2-title">
+            <h2 class="stage__title" id="s2-title">Tell us what is happening</h2>
+
+            <div class="instructions" id="instant-instructions" aria-live="polite"><!-- safety tips for the chosen type --></div>
+
+            <div class="field" id="location-field">
+              <label for="location-label">Where are you?</label>
+              <p class="hint">Use GPS, or type a landmark and tap the map to drop a pin.</p>
+              <div class="input-row">
+                <input class="input" id="location-label" type="text" autocomplete="street-address" placeholder="e.g. Near Ukkadam bus stand, behind the temple">
+                <button class="btn btn--secondary" type="button" id="gps-btn"><i data-icon="locate-fixed"></i>Use my GPS</button>
+              </div>
+              <p class="hint" id="gps-status" aria-live="polite"></p>
+              <div class="map map--pick" id="pick-map" aria-label="Map: tap to set your location"></div>
+              <p class="error-msg"><i data-icon="octagon-alert"></i>Share your location: use GPS or tap the map to drop a pin.</p>
+            </div>
+
+            <div class="field" id="details-field">
+              <label for="details">What happened?</label>
+              <textarea class="textarea" id="details" maxlength="500" placeholder="e.g. Water is entering houses. 3 elderly people need help to leave."></textarea>
+              <p class="error-msg"><i data-icon="octagon-alert"></i>Describe the emergency in at least 10 characters.</p>
+            </div>
+
+            <div class="field" id="severity-field">
+              <fieldset>
+                <legend>How serious is it?</legend>
+                <div class="segmented">
+                  <label><input type="radio" name="severity" value="low"><span>Low</span></label>
+                  <label><input type="radio" name="severity" value="moderate"><span>Moderate</span></label>
+                  <label><input type="radio" name="severity" value="high"><span>High</span></label>
+                  <label><input type="radio" name="severity" value="critical"><span>Life in danger</span></label>
+                </div>
+              </fieldset>
+              <p class="error-msg"><i data-icon="octagon-alert"></i>Choose how serious it is.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field" id="people-field">
+                <label for="people">People who need help</label>
+                <input class="input" id="people" type="number" min="0" max="5000" inputmode="numeric" value="1">
+                <p class="error-msg"><i data-icon="octagon-alert"></i>Enter a number from 0 to 5000.</p>
+              </div>
+              <div class="field" id="contact-field">
+                <label for="contact">Phone number <span class="optional">(optional)</span></label>
+                <input class="input" id="contact" type="tel" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+                <p class="error-msg"><i data-icon="octagon-alert"></i>Enter a 10-digit mobile number, or leave it empty.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <fieldset>
+                <legend>What do you need? <span class="optional">(choose all that apply)</span></legend>
+                <div class="pill-group" id="needs-choices"><!-- filled by report.js --></div>
+              </fieldset>
+            </div>
+
+            <div class="field">
+              <label for="photo">Photo <span class="optional">(optional)</span></label>
+              <div class="photo-drop">
+                <img id="photo-preview" alt="" hidden>
+                <div>
+                  <input id="photo" type="file" accept="image/*" capture="environment">
+                  <p class="hint">A photo helps responders understand the conditions.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage__actions">
+              <button class="btn btn--ghost" type="button" data-back="1"><i data-icon="arrow-left"></i>Back</button>
+              <button class="btn btn--danger" type="submit" id="send-btn"><i data-icon="siren"></i>Send alert</button>
+            </div>
+          </form>
+
+          <!-- ========== STAGE 3: nearest help identified, alert sent ========== -->
+          <section class="stage" id="stage-3" hidden aria-labelledby="s3-title" tabindex="-1">
+            <div class="sent">
+              <p class="sent__id" id="sent-id"></p>
+              <h2 class="stage__title" id="s3-title">Alert sent</h2>
+              <p class="sent__to" id="sent-to"></p>
+            </div>
+            <div class="map" id="sent-map"></div>
+            <div class="stage__actions">
+              <a class="btn btn--secondary" id="call-centre" href="tel:112"><i data-icon="phone"></i>Call them</a>
+              <button class="btn btn--primary" type="button" data-goto="4">See what to do now<i data-icon="arrow-right"></i></button>
+            </div>
+          </section>
+
+          <!-- ========== STAGE 4: safety + evacuation ========== -->
+          <section class="stage" id="stage-4" hidden aria-labelledby="s4-title" tabindex="-1">
+            <h2 class="stage__title" id="s4-title">Stay safe until help arrives</h2>
+            <div class="safety-cols" id="safety-cols"></div>
+            <div class="panel shelter-pick" id="shelter-pick"></div>
+            <div class="stage__actions">
+              <button class="btn btn--primary" type="button" data-goto="5">Track my report<i data-icon="arrow-right"></i></button>
+            </div>
+          </section>
+
+          <!-- ========== STAGE 5: monitor until resolved ========== -->
+          <section class="stage" id="stage-5" hidden aria-labelledby="s5-title" tabindex="-1">
+            <h2 class="stage__title" id="s5-title">Track your report</h2>
+            <div id="track-view" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <!-- ========== Algorithm trace panel ========== -->
+        <aside class="trace" aria-labelledby="trace-title">
+          <details open>
+            <summary>
+              <h2 id="trace-title">Algorithm trace</h2>
+              <span class="trace__sub">The step running now is highlighted</span>
+              <i data-icon="chevron-down" class="trace__chev"></i>
+            </summary>
+            <ol class="trace__list" id="trace-list" role="list"></ol>
+          </details>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="js/data/seed-data.js" defer></script>
+  <script src="js/data/safety-guides.js" defer></script>
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/store.js" defer></script>
+  <script src="js/core/incidents.js" defer></script>
+  <script src="js/api/location.js" defer></script>
+  <script src="js/components/icons.js" defer></script>
+  <script src="js/components/toast.js" defer></script>
+  <script src="js/components/sos.js" defer></script>
+  <script src="js/components/map.js" defer></script>
+  <script src="js/components/layout.js" defer></script>
+  <script src="js/pages/report.js" defer></script>
+</body>
+</html>

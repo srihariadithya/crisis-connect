@@ -1,0 +1,82 @@
+/* =========================================================
+   typography.css: page-wide text styles + small helpers
+   ========================================================= */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  color: var(--text);
+  background: var(--paper);
+  font-variation-settings: "wdth" 100;
+}
+
+/* Bebas Neue is our PPT heading font. It only has capitals,
+   so headings look exactly like the slides. */
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+}
+
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+
+/* Smaller headings use the body font, semi-condensed */
+h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-stretch: 87.5%;
+  line-height: 1.2;
+}
+
+p { max-width: 68ch; }      /* comfortable reading line length */
+
+strong { font-weight: 700; }
+
+/* Small helper text used under headings */
+.lead {
+  font-size: var(--fs-md);
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 54ch;
+}
+
+.muted { color: var(--text-muted); }
+
+/* Condensed label text (like the small labels in the PPT) */
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  font-stretch: 80%;
+  letter-spacing: 0.01em;
+}
+
+/* Hidden on screen but read aloud by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Keyboard users see a clear focus ring */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible,
+.on-blue :focus-visible {
+  outline-color: var(--lime);
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}

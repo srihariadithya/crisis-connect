@@ -1,0 +1,132 @@
+/* =========================================================
+   header.css: sticky top navigation bar (built by layout.js)
+   ========================================================= */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  background: var(--ink);
+  color: var(--white);
+  padding: var(--space-2) var(--space-4);
+  z-index: 100;
+  text-decoration: none;
+}
+.skip-link:focus { top: var(--space-2); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(238, 231, 218, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: var(--border-soft);
+}
+
+.site-header__inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+/* ---------- Logo ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.brand svg { width: 30px; height: 30px; }
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1;
+  padding-top: 3px;  /* Bebas sits a little high, this centres it */
+}
+
+/* ---------- Links ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav a {
+  position: relative;
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-stretch: 87.5%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: background var(--fast);
+}
+
+.nav a:hover { background: var(--paper-deep); }
+
+/* The current page gets a lime "tape" underline */
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 2px;
+  height: 4px;
+  background: var(--lime);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+.menu-toggle .icon { width: 26px; height: 26px; }
+
+/* ---------- Phone layout: links become a drop-down panel ---------- */
+@media (max-width: 960px) {
+  .menu-toggle { display: inline-flex; }
+
+  .nav {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-3) 1.25rem var(--space-5);
+    background: var(--paper);
+    border-bottom: var(--border);
+    display: none;
+  }
+
+  .nav.is-open { display: flex; }
+
+  .nav a {
+    font-size: var(--fs-md);
+    padding: var(--space-3) 0;
+    border-bottom: var(--border-soft);
+    border-radius: 0;
+  }
+
+  .nav a[aria-current="page"]::after { left: 0; right: auto; width: 40px; bottom: 6px; }
+}
+
+@media (max-width: 420px) {
+  .header-actions .btn--call { display: none; }
+}

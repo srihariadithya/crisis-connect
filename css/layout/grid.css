@@ -1,0 +1,134 @@
+/* =========================================================
+   grid.css: page skeleton: container, sections, torn edges
+   ========================================================= */
+
+/* Centres content and keeps it from getting too wide */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+/* Vertical rhythm for every big section */
+.section {
+  padding-block: var(--space-9);
+  position: relative;
+}
+
+.section--tight { padding-block: var(--space-7); }
+
+/* Section colour themes (like the PPT slide backgrounds) */
+.on-dark {
+  background: var(--ink);
+  color: var(--text-on-dark);
+}
+.on-dark .muted,
+.on-dark .lead { color: var(--muted-on-dark); }
+
+.on-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+.on-blue .lead,
+.on-blue .muted { color: #D5DCFA; }
+
+.on-lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Section heading block: big Bebas title + short text */
+.section-head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.section-head--split {
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+
+@media (min-width: 900px) {
+  .section-head--split { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-7); }
+}
+
+/* Small "tape" highlight, like the lime strips in the PPT */
+.tape {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 0.2em 0.6em;
+  font-weight: 650;
+  font-stretch: 85%;
+  font-size: var(--fs-sm);
+  transform: rotate(-1deg);
+  width: fit-content;
+}
+
+/* ---------- Torn paper edge ----------
+   A jagged SVG shape is used as a MASK on a pseudo-element.
+   background-color decides its colour, so one SVG works for
+   every section colour. Add class="torn-top" to a section.     */
+.torn-top::before,
+.torn-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background-color: inherit;
+  -webkit-mask: url("../../assets/images/torn-edge.svg") center / 100% 100% no-repeat;
+          mask: url("../../assets/images/torn-edge.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.torn-top::before { top: -25px; }
+.torn-bottom::after { bottom: -25px; transform: scaleY(-1); }
+
+/* Full-width photo strip (collage bands from the slides) */
+.photo-strip {
+  position: relative;
+  height: clamp(90px, 12vw, 170px);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Two-column helper that stacks on phones */
+.split {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split--wide-left { grid-template-columns: 1.2fr 0.8fr; }
+}
+
+/* Inner page banner (all pages except Home) */
+.page-hero {
+  padding-block: var(--space-8) var(--space-7);
+  border-bottom: var(--border-soft);
+}
+
+.page-hero h1 {
+  font-size: clamp(3.2rem, 1.8rem + 6vw, 7rem);
+  color: var(--blue);
+  margin-bottom: var(--space-4);
+}
+
+.page-hero.on-dark h1 { color: var(--white); }
+
+.page-hero .lead { color: var(--text-muted); }
+.page-hero.on-dark .lead { color: var(--muted-on-dark); }
+
+.page-hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-5);
+}
+
+main { display: block; }
